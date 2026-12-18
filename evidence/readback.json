@@ -1,0 +1,29 @@
+{
+  "pdfjs": "6.5.438",
+  "scale": 2,
+  "maskPixels": 27200,
+  "files": [
+    {
+      "name": "source.pdf",
+      "sha256": "18cd78f27b543b9291ab7b71fc9e3399cf65db0575dc8cb1e30707c11b00db64",
+      "targetHits": 1,
+      "controlHits": 1,
+      "blackPixels": 0
+    },
+    {
+      "name": "overlay.pdf",
+      "sha256": "0dce8d88691812339b5b134171b50eff8a3c06aabfa037ae0f522a166997457e",
+      "targetHits": 1,
+      "controlHits": 1,
+      "blackPixels": 27200
+    },
+    {
+      "name": "removed.pdf",
+      "sha256": "832a57d10ce0da95807c2e671024c7b7fbba8bc94e6c4070829379786fdc8755",
+      "targetHits": 0,
+      "controlHits": 1,
+      "blackPixels": 27200
+    }
+  ],
+  "overlayRemovedPixelDifferences": 0
+}
