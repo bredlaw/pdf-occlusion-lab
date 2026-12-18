@@ -1,7 +1,7 @@
-# Receipt boundaries for PDF evidence
+# Receipt boundaries. Can I share or send this document?
 
-Separate two questions in an answer. Which passage did the agent retrieve? What did the independent reader actually observe?
+Before sending a file to a supplier, client or third party, ask what the check actually proves. No match does not mean safe to release. Hold delivery if a reader failed, if evidence conflicts, or if the recipient needs stronger assurance. A scanned image needs separate OCR and human inspection. Old revisions, layers, attachments and hidden objects may remain beyond the checked channels.
 
-Verify the exported Knolo receipt against the pinned image. Read the returned object ID in the receipt. Use the citation to bind the bundle digest to the image pin. Then run the PDF reader on the three generated fixtures and keep its counts, renderer version and file digests. The receipt checks the integrity of the recorded query evidence against the supplied pack. A valid receipt cannot establish the accuracy of an author's claims, the identity of the author or the outcome of a PDF test.
+A verified Knolo receipt establishes retrieval integrity for the recorded query on the pinned image. It cannot certify redaction, approve publication, establish authorship or prove the answer correct.
 
-A bounded report could say that this reader recovered the target under the overlay on this generated page. Do not certify a document as safe to release from this exercise. The fixtures do not model scanned pages, hidden layers, incremental history, annotations, embedded files or alternate readers.
+Reopen the final PDF, check the exact identifier and keep the file digest with the measured outcome, scope and warnings. A valid citation for another rule cannot justify release. Refer uncertain cases to the person responsible for disclosure.
