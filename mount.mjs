@@ -15,11 +15,20 @@ assert.equal(createHash('sha256').update(readFileSync(image)).digest('hex'), sha
 const config = {
   agentId: 'reader',
   auditDir: join(dir, 'audit'),
-  mounts: [{
-    id: 'skills', agents: ['reader'], principal: 'box:reader',
-    path: image, sha256, stateRoot, policyPath: join(pack, 'policy.json'),
-  }],
+  mounts: [
+    {
+      id: 'skills',
+      agents: ['reader'],
+      principal: 'box:reader',
+      path: image,
+      sha256,
+      stateRoot,
+      policyPath: join(pack, 'policy.json'),
+    },
+  ],
 };
 mkdirSync(dir, { mode: 0o700 });
-writeFileSync(join(dir, 'knolo-mcp.json'), JSON.stringify(config, null, 2) + '\n',
-  { flag: 'wx', mode: 0o600 });
+writeFileSync(join(dir, 'knolo-mcp.json'), JSON.stringify(config, null, 2) + '\n', {
+  flag: 'wx',
+  mode: 0o600,
+});

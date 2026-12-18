@@ -1,13 +1,20 @@
 {
   "name": "pdf-occlusion-lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "engines": { "node": ">=22.13.0" },
   "scripts": {
-    "test": "node prove.mjs",
-    "rebuild": "node prove.mjs --capture"
+    "test": "node --test lab/cases.test.mjs lab/raster.test.mjs && node prove.mjs",
+    "verify": "node lab/live.mjs",
+    "desk": "node lab/desk.mjs",
+    "search": "node lab/search.mjs",
+    "independent": "node lab/other-writer.mjs",
+    "dispatch": "node workflow/replay.mjs",
+    "demo": "node lab/demo.mjs",
+    "inspect": "node inspect.mjs",
+    "rebuild": "node prove.mjs --capture && node lab/freeze.mjs --capture && node workflow/replay.mjs --capture && node lab/search.mjs --capture"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",

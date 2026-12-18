@@ -1,56 +1,104 @@
 # PDF Occlusion Lab
 
-**Which black box still hides searchable text?** Ask a Knolo agent to retrieve `visual twins`. Then check the answer with three synthetic PDFs. The middle and right pages rendered identically. PDF.js recovered the target from the middle page and found no match on the right.
+**Five PDFs render to the same 497,664 pixels. Which one still gives up the ID?** A reviewer can see a black rectangle. A local agent can retrieve a pinned rule, reopen each file, locate a surviving identifier and show where a second parser disagrees.
 
-![The source shows MATCH-8042 and SAFE-117. The other two pages show an opaque rectangle and SAFE-117.](samples/strip.png)
+![Original and two covered controls](samples/strip.png)
 
-| Saved page, left to right | MATCH-8042 hits | SAFE-117 hits | Opaque black pixels in mask |
-| --- | ---: | ---: | ---: |
-| [Source](samples/source.pdf) | 1 | 1 | 0 |
-| [Painted over](samples/overlay.pdf) | 1 | 1 | 27,200 |
-| [Text operation omitted](samples/removed.pdf) | 0 | 1 | 27,200 |
+| Switch in the offline desk | What changes under the same picture | Result |
+|---|---|---|
+| Overlay | The original text remains underneath the paint | FOUND · page 1 |
+| Removed | The writer omits the text operation | NOT_FOUND_IN_SCOPE |
+| Title | Only the document title retains the ID | FOUND · document info |
+| Split ID | Two nearby text runs carry the ID across lines | REVIEW · readers disagree |
+| Repeat | A second control label sits behind the mask | INCONCLUSIVE · control count 2 |
 
-**Two checks answer different questions.** The [receipt](evidence/receipt.json) records retrieval of a passage from a pinned image. The [readback](evidence/readback.json) measures the files independently at 864 × 576 pixels, including every RGBA channel. Zero unequal pixels between the covered pages says nothing about their underlying text. These results apply to the generated fixtures and this reader. This lab cannot certify other PDFs for release.
+The test renders all five independently with PDF.js 6.5.438 at 2× and compares SHA-256 digests of every RGBA byte. The original three-control check also counts the exact differing pixels, checks all 27,200 mask pixels and protects the content outside the mask. See [measurements](evidence/readback.json), [independent results](evidence/cases.json) and [the five-way test](lab/raster.test.mjs).
 
-## Run the experiment
+## Try it
 
-Use Node.js 22.13+ (tested on 24.14.0) and npm. Keep optional dependencies enabled for the PDF.js canvas backend. Installation may need registry access. After installation the smoke test runs offline, without an account, model or database.
+Node 22.13+ with npm. Keep the optional canvas dependency. Installation may require the registry. The checks run locally after installation.
 
 ```sh
-npm ci --include=optional --ignore-scripts
+npm ci --include=optional --ignore-scripts --no-fund --no-audit
 npm test
+npm run desk
 ```
 
-The test stages just four named Markdown files in a fresh home, builds and exports with `@knolo/box@0.1.2`, and compares the resulting bytes with the shipped image. It queries both mounts over real `@knolo/mcp@0.2.4` stdio, checks repeated hits and misses, then exports, verifies and cites a fresh query using `@knolo/cli@6.2.11`. It also replays the saved bundle and checks regenerated PDF bytes and counts. A flipped image byte, a changed receipt query and a substituted lookalike PDF must each fail the appropriate check.
+Open the generated **desk.html** directly in a modern browser. Switch among five synthetic files, expand the selected knowledge card, then inspect a local PDF. PDF.js runs in the page. The desk shows the recorded pypdf observations for built-in files only. No upload, server, model, login or saved file history. The reader and generated desk use PDF.js under Apache-2.0. Build the desk from the locked modules rather than trusting a downloaded page.
 
-## Check just the saved evidence
+For an independent parser, install [pypdf](requirements.txt) into a virtual environment and set PYTHON to its Python executable. Run the live verification and enter two identifiers interactively for a local document.
 
 ```sh
-node node_modules/@knolo/cli/bin/knolo.mjs receipt verify evidence/receipt.json --pack pack/skills.v5
-node node_modules/@knolo/cli/bin/knolo.mjs receipt cite evidence/receipt.json --pack pack/skills.v5
-node lab/verify.mjs samples
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export PYTHON="$PWD/.venv/bin/python"
+npm run verify
+npm run demo
+npm run dispatch
+node inspect.mjs samples/overlay.pdf
 ```
 
-See the captured [verify output](evidence/verify.json) and [cite output](evidence/cite.json). The citation binds the bundle file hash to this [image pin](pack/pin.json). The receipt's `returned` entry identifies the retrieved object. Neither establishes the truth of a sentence.
+For the sample enter `MATCH-8042`, then `SAFE-117`. On Windows use the Python executable under .venv/Scripts. For automation, pipe a JSON object with a target string and an optional control string to stdin. Exit codes are 0 for no hit in scope, 1 for a failed invocation, 2 for a literal hit, 3 for review and 4 for an inconclusive read. Code 0 gives no release authorization. Do not paste private values into command history. The CLI emits locations, a file digest and proof references. Treat those as private too.
+
+## A supplier copy printed from Chrome
+
+The dispatch team needs to keep order `Q-7315` visible while withholding job reference `JOB-4092`. Three synthetic dispatch notes were made with Chrome's actual print engine and pypdf. Each has identical rendered pixels at 864 × 648. The underlying evidence calls for three different guides.
+
+| File | What the agent can report | Verified guide |
+|---|---|---|
+| [Painted after printing](workflow/painted.pdf) | Both readers found the job reference under the rectangle on page 1. | visual twins |
+| [Reprinted with stale title](workflow/stale-title.pdf) | Page text no longer contains it. Both readers found it in the title. | catalog traces |
+| [Reissued from source](workflow/reissued.pdf) | The public order occurs once. No matching private ID in scope. | receipt boundaries |
+
+![Fictional supplier copy printed by Chrome](workflow/preview.png)
+
+Use `npm run dispatch` for the three live observations and a deliberate attempt to cite the wrong guide. It checks all 20,672 mask pixels, compares the full raster digests, reopens all three files with both readers, verifies the citations and checks the [archived readings](evidence/dispatch.json). This real printing workflow uses fictional orders. No customer records, deployment data or human accuracy estimates are involved.
+
+Regeneration is optional. The [print script](workflow/print.mjs) used Chrome 159.0.8154.110, Playwright 1.62.1, ReportLab 4.4.9 for the bundled [Vera font](workflow/bitstream-vera-license.txt) and pypdf 6.21.4. Install those optional packages separately and run `node workflow/print.mjs` followed by `node workflow/replay.mjs --capture` in a disposable copy. Browser and font versions can change the file bytes. The ordinary verification command checks the archived prints without launching Chrome.
+
+## Why both readers matter
+
+In two cases, PDF.js returns separate text runs while pypdf returns a contiguous match. Both observations stay visible and the decision is REVIEW. In the control failure case a confirmed literal hit still takes priority. A broken PDF or unavailable second reader cannot earn a clean negative in the CLI. The corpus contains 43 document/query pairs across 42 byte-distinct inputs, including a deliberately invalid file and two different searches of the same Chinese title. This is a regression set. It does not estimate accuracy on unseen PDFs.
+
+For a second **writer**, install `reportlab==4.4.9` in the same environment and run `npm run independent`. This optional suite creates 14 compressed PDFs with different page geometry and fresh identifiers. Each one passes through the CLI as an actual file. It checks exit codes, both readers, proof selection and accidental disclosure of the test filename and identifiers. Cases include a Chinese document title, invisible text, a text annotation, spatially separate columns and a hit on page two.
+
+The second reader independently extracts page text, six Info fields and annotation contents. PDF.js also examines available XMP strings and selected form values. Both inputs stay local. The browser does not launch Python or verify receipts. The CLI verifies the selected rule before displaying its result.
+
+## Will a plain-language question find the right guide?
+
+Run `npm run search` to replay [the question set](evidence/queries.json) over a fresh stdio MCP mount. Each entry has one intended topic. The script checks the ranked results against the [recorded response summary](evidence/retrieval.json) for the pinned image. It retains no private queries. Titles and exact search tags remain useful for deterministic routing.
+
+The five development examples guided the rewrite. They all rank first. The separate holdout was supplied by independent AI review after the new image was frozen. It contains two questions per intent and three unrelated prompts. It uses no human query logs. The expected guide ranks first for 10 of 12 and within the first three for 11 of 12. A question about how far to generalize one check ranked the limits guide third. A capitalization question missed the fragments guide.
+
+Two unrelated questions returned nothing. A bicycle question returned partial matches. That is a retrieval error. A raw search hit cannot authorize a document decision. The host selects the necessary rule from the measured channel and verifies the exact saved receipt. This small set is a regression fixture after disclosure.
+
+## Replay the Knolo evidence
 
 ```text
-sha256     165f667e620640152e6511033947beed0d140bf498f00fd68b658b22db704032
-stateRoot  sha256-21fb1f35db165a35439469da569fccbd7da7b5fa0d95a5b8b8f7e9101b78b267
+sha256     cc0961918fa379daf70c28927035296a5aa811e9a8b07f885314de769d6f20be
+stateRoot  sha256-e75f9ee3fe6b21123707786de5bb5867b5893a594dfaf528e0bdf2b06dab5be6
 ```
 
-## Mount the pack in a local agent
-
-Run the first line once from the repository root. Use the second as your host's stdio command in the same directory. The generated config contains local paths and its audit directory records queries. Keep both private.
+[Six exported receipts and CLI outputs](evidence/cards.json) · [verify](evidence/verify.json) · [cite](evidence/cite.json) · [image](pack/skills.v5)
 
 ```sh
+node node_modules/@knolo/cli/bin/knolo.mjs receipt verify evidence/cards/catalog.json --pack pack/skills.v5
+node node_modules/@knolo/cli/bin/knolo.mjs receipt cite evidence/cards/catalog.json --pack pack/skills.v5
 node mount.mjs .local-reader
 node node_modules/@knolo/mcp/bin/knolo-mcp.mjs --config .local-reader/knolo-mcp.json
 ```
 
-Call `knolo_search` with `{"imageIds":["skills"],"query":"visual twins","limit":1}`. Other queries are [extraction control](guides/control.md), [raster coordinates](guides/raster.md) and [receipt boundaries](guides/limits.md). Each `skills/<name>/SKILL.md` corresponds to `guides/<name>.md`. The first query returns [twins](guides/twins.md).
+Call knolo_search with `{"imageIds":["skills"],"query":"catalog traces","limit":1}`. Pass imageId, objectId and stateRoot from the hit to knolo_get. Other queries are `visual twins`, `fragment review`, `extraction control`, `raster coordinates` and `receipt boundaries`. Only synthetic queries are exported. A redacted receipt still contains its query. Keep local mounts and logs private.
 
-`npm run rebuild` replaces the distributed capture. With unchanged sources, the image pin stays fixed while receipt IDs, times and bundle hashes change. See Knolo's [mount guide](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md), [receipt guide](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md) and [citation semantics](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/verified-answer.md).
+The image contains only the six [original guides](guides). A receipt proves retrieval integrity. Only an independent read of the actual bytes can support an observation. The host remeasures the document, checks every returned field and verifies the required rule. An ephemeral, keyed request tag binds the PDF digest, target and control in one local process. The tag stays in memory. It is separate from the shareable retrieval proof. Try the title case with the valid overlay receipt. Both receipts verify individually, but the host refuses the wrong one. It assumes a trusted local checkout and an operator-chosen query.
 
-## License
+- **npm test** remeasures PDF.js observations against a frozen independent record, checks the five-way rendering, performs a clean build, opens two actual MCP mounts, searches and reads the cards and replays the fresh and archived receipts. It also exercises image, receipt and PDF substitutions.
+- **npm run demo** performs five live claim checks and refuses three misleading proposals. One reuses a valid receipt for a different rule. The other two change the target while preserving every measured field, once for a negative result and once for two real hits on the same page.
+- **npm run verify** regenerates independent readings in memory, checks them against the archived data and exercises the live host decisions before rerunning the Knolo proof.
+- **npm run rebuild** intentionally replaces synthetic evidence and image artifacts. Receipt IDs and timestamps change. A normal test leaves the distributed artifacts untouched.
 
-[Apache-2.0](LICENSE) covers the original guides, V5 image, code, synthetic fixtures and captured examples. Created with AI assistance. Dependencies retain their respective licenses.
+## Limits
+
+Read-only preflight for one specified identifier. At most 12 MiB and 60 pages. Reviews up to four neighboring runs in horizontal text. An identifier touching a Han character can warrant review even when no space separates the runs. A longer Latin or numeric identifier remains distinct. Eleven UTF-16 title cases separately exercise Han adjacency, full-width text, invisible separators, spaces and longer IDs. The optional control must appear exactly once in page text. Empty pages, unsupported input and parser disagreement limit negative conclusions. No OCR, no redaction, no certification. Outlined glyphs, nonstandard encodings, vertical layouts, embedded files, prior revisions, form appearances and some metadata can conceal text beyond this check. Do not use this example as a sandbox for hostile PDFs.
+
+Apache-2.0. AI assistance was used for the code, synthetic fixtures, guides, tests and documentation. All distributed sample identifiers are fictional.

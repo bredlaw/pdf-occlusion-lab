@@ -1,3 +1,6 @@
 node_modules/
 .local-reader/
 .DS_Store
+.venv/
+/desk.html
+__pycache__/
