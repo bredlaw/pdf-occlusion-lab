@@ -1,0 +1,86 @@
+{
+  "development": [
+    [
+      6,
+      "sensitive identifier remains in metadata"
+    ],
+    [
+      2,
+      "public order number appears twice"
+    ],
+    [
+      5,
+      "invoice number broken across lines"
+    ],
+    [
+      3,
+      "black coverage pixel count"
+    ],
+    [
+      4,
+      "can I send the file to a supplier"
+    ]
+  ],
+  "holdout": [
+    [
+      1,
+      "Can I still copy the reference number from underneath a black box in a PDF?"
+    ],
+    [
+      1,
+      "Two PDFs look identically blacked out. How can I tell which one still exposes the ID when I extract the text?"
+    ],
+    [
+      2,
+      "What should I do if the reference ID I'm using as a control doesn't appear in the original PDF?"
+    ],
+    [
+      2,
+      "Can I use a number that appears twice on the page as my control for a redaction test?"
+    ],
+    [
+      3,
+      "How do I check whether every pixel inside a PDF redaction is solid black?"
+    ],
+    [
+      3,
+      "How can I spot tiny bits of a digit sticking out past the edge of a blackout box?"
+    ],
+    [
+      4,
+      "Does passing a PDF redaction check mean I'm cleared to email the file to a client?"
+    ],
+    [
+      4,
+      "What can I actually claim about the whole document after verifying one redacted field?"
+    ],
+    [
+      5,
+      "How do I find a word in a PDF when it's hyphenated across a line break?"
+    ],
+    [
+      5,
+      "Can I search a PDF for every capitalization of the same name in one go?"
+    ],
+    [
+      6,
+      "Could the original author's name still be in the PDF properties after I remove it from the page?"
+    ],
+    [
+      6,
+      "How can I check whether old reviewer comments are still embedded in a PDF?"
+    ],
+    [
+      0,
+      "How often should I water a basil plant indoors?"
+    ],
+    [
+      0,
+      "Which train goes from Edinburgh to Inverness?"
+    ],
+    [
+      0,
+      "Why does my bicycle chain slip when I pedal uphill?"
+    ]
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "width": 864,
+  "height": 648,
+  "identicalRGBA": true,
+  "report": [
+    {
+      "file": "painted.pdf",
+      "sha256": "4acc978a7227b9d2a2ec0d9c146c8b4af768655ddd91e7c0291737acfabbbb11",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": [],
+      "second": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "pages": 1,
+        "controls": 1,
+        "channels": [
+          "page"
+        ]
+      },
+      "proof": {
+        "card": "twins",
+        "receiptId": "qr_a69f4071798e43b7b93edca8",
+        "bundle": "sha256-13a32749dd45280f68963662e4f680390990276fe26db51d48ea535b9872d5f1",
+        "objectId": "sha256-5ce873208266893fefbad72741b836fd96c3aa747241cb607d297283c830c21f"
+      }
+    },
+    {
+      "file": "stale-title.pdf",
+      "sha256": "c6d32f2681aab88b90c99ead982b6e888ff091f3675ccd53c1a17521936c2095",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": [],
+      "second": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "pages": 1,
+        "controls": 1,
+        "channels": [
+          "info"
+        ]
+      },
+      "proof": {
+        "card": "catalog",
+        "receiptId": "qr_a20b8b4d17444292933d9933",
+        "bundle": "sha256-f0948d09711d23b9982a501d0c7381f2f0532e225722f9ec738563164476a382",
+        "objectId": "sha256-78229900470e23fedc2bd0cf390881d8a632195ffda0f64bc1137099f79972e8"
+      }
+    },
+    {
+      "file": "reissued.pdf",
+      "sha256": "85db6c2aa4f12928231624cb824e41b1ae8ae3231eed6521d662b66db698735e",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": [],
+      "second": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "pages": 1,
+        "controls": 1,
+        "channels": []
+      },
+      "proof": {
+        "card": "limits",
+        "receiptId": "qr_294322b88b7c4856abe0ab9d",
+        "bundle": "sha256-5cb76cdfd266cf7b30988a2c6bb9477ebe20fba7de74835e0ca8a8b494ad258f",
+        "objectId": "sha256-44cb827bc060ae5b068f4b3b2ea9e4de7b70ca6bf1216f315939ea3e5c30eb2f"
+      }
+    }
+  ]
+}

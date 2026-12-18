@@ -1,0 +1,211 @@
+{
+  "pin": {
+    "sha256": "cc0961918fa379daf70c28927035296a5aa811e9a8b07f885314de769d6f20be",
+    "stateRoot": "sha256-e75f9ee3fe6b21123707786de5bb5867b5893a594dfaf528e0bdf2b06dab5be6"
+  },
+  "sets": {
+    "development": {
+      "stats": {
+        "relevant": 5,
+        "first": 5,
+        "top3": 5,
+        "unrelated": 0,
+        "zeroHits": 0
+      },
+      "answers": [
+        {
+          "query": "sensitive identifier remains in metadata",
+          "expected": "catalog",
+          "ranked": [
+            "catalog"
+          ],
+          "match": "all"
+        },
+        {
+          "query": "public order number appears twice",
+          "expected": "control",
+          "ranked": [
+            "control"
+          ],
+          "match": "all"
+        },
+        {
+          "query": "invoice number broken across lines",
+          "expected": "fragments",
+          "ranked": [
+            "fragments"
+          ],
+          "match": "all"
+        },
+        {
+          "query": "black coverage pixel count",
+          "expected": "raster",
+          "ranked": [
+            "raster"
+          ],
+          "match": "all"
+        },
+        {
+          "query": "can I send the file to a supplier",
+          "expected": "limits",
+          "ranked": [
+            "limits"
+          ],
+          "match": "all"
+        }
+      ]
+    },
+    "holdout": {
+      "stats": {
+        "relevant": 12,
+        "first": 10,
+        "top3": 11,
+        "unrelated": 3,
+        "zeroHits": 2
+      },
+      "answers": [
+        {
+          "query": "Can I still copy the reference number from underneath a black box in a PDF?",
+          "expected": "twins",
+          "ranked": [
+            "twins",
+            "control",
+            "raster"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "Two PDFs look identically blacked out. How can I tell which one still exposes the ID when I extract the text?",
+          "expected": "twins",
+          "ranked": [
+            "twins",
+            "control",
+            "fragments"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "What should I do if the reference ID I'm using as a control doesn't appear in the original PDF?",
+          "expected": "control",
+          "ranked": [
+            "control",
+            "catalog",
+            "twins"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "Can I use a number that appears twice on the page as my control for a redaction test?",
+          "expected": "control",
+          "ranked": [
+            "control",
+            "twins",
+            "fragments"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "How do I check whether every pixel inside a PDF redaction is solid black?",
+          "expected": "raster",
+          "ranked": [
+            "raster",
+            "twins",
+            "limits"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "How can I spot tiny bits of a digit sticking out past the edge of a blackout box?",
+          "expected": "raster",
+          "ranked": [
+            "raster",
+            "twins"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "Does passing a PDF redaction check mean I'm cleared to email the file to a client?",
+          "expected": "limits",
+          "ranked": [
+            "limits",
+            "twins",
+            "catalog"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "What can I actually claim about the whole document after verifying one redacted field?",
+          "expected": "limits",
+          "ranked": [
+            "control",
+            "catalog",
+            "limits"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "How do I find a word in a PDF when it's hyphenated across a line break?",
+          "expected": "fragments",
+          "ranked": [
+            "fragments",
+            "twins",
+            "limits"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "Can I search a PDF for every capitalization of the same name in one go?",
+          "expected": "fragments",
+          "ranked": [
+            "twins",
+            "catalog",
+            "control"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "Could the original author's name still be in the PDF properties after I remove it from the page?",
+          "expected": "catalog",
+          "ranked": [
+            "catalog",
+            "twins",
+            "raster"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "How can I check whether old reviewer comments are still embedded in a PDF?",
+          "expected": "catalog",
+          "ranked": [
+            "catalog",
+            "twins",
+            "limits"
+          ],
+          "match": "partial"
+        },
+        {
+          "query": "How often should I water a basil plant indoors?",
+          "expected": "none",
+          "ranked": [],
+          "match": "none"
+        },
+        {
+          "query": "Which train goes from Edinburgh to Inverness?",
+          "expected": "none",
+          "ranked": [],
+          "match": "none"
+        },
+        {
+          "query": "Why does my bicycle chain slip when I pedal uphill?",
+          "expected": "none",
+          "ranked": [
+            "limits",
+            "raster",
+            "fragments"
+          ],
+          "match": "partial"
+        }
+      ]
+    }
+  }
+}

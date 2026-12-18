@@ -1,0 +1,1218 @@
+[
+  {
+    "name": "source",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "18cd78f27b543b9291ab7b71fc9e3399cf65db0575dc8cb1e30707c11b00db64",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "overlay",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "0dce8d88691812339b5b134171b50eff8a3c06aabfa037ae0f522a166997457e",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "removed",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "832a57d10ce0da95807c2e671024c7b7fbba8bc94e6c4070829379786fdc8755",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "two-lines",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "f5399a499eaf3ec5698c28742eda34194c8fb9c3a046d10bf6694c45202f4269",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "adjacent"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "REVIEW",
+    "warnings": [
+      "READERS_DIFFER"
+    ]
+  },
+  {
+    "name": "title",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "107b13a52b325c6f2f104eadcddae92c14b99fa80a9b1a2df3dbc0a9d279da6c",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "case-variant",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "b338d552e2c7cc166910c176b44628479cf7ee2e377639b23bab90c4b2048200",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "variant"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "different-id",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "be81ffd6d9e1e246e919d6a4b0146ca48a91cc6cbaca085b557572f3baa35d07",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "longer-id",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "ad127af647a8843a78e7bed32d6880059c23a42843be537fb8ca8ee75192a7ba",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "lost-control",
+    "expected": "INCONCLUSIVE",
+    "primary": {
+      "sha256": "521cce1343a12c77ab964eb3441eafa46c7148f9d92357f3556c452b48edbc56",
+      "engine": "PDF.js 6.5.438",
+      "state": "INCONCLUSIVE",
+      "card": "control",
+      "pages": 1,
+      "controls": 0,
+      "signals": [],
+      "warnings": [
+        "CONTROL_ABSENT"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 0,
+      "channels": []
+    },
+    "decision": "INCONCLUSIVE",
+    "warnings": [
+      "CONTROL_ABSENT"
+    ]
+  },
+  {
+    "name": "columns",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "ffb3af546798a6db098b19140a5a03ee5646d47fde3a623d954e28431938c03e",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "space",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "981114cc8eb32641d150c41dc9ec3bb528ffd88bcbf65b28ec776da23f44b352",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "variant"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "double-control",
+    "expected": "INCONCLUSIVE",
+    "primary": {
+      "sha256": "3d87ca5edc0b3719db0639e5de3a01f11ff557dcff58df683ff7d7f6797319bf",
+      "engine": "PDF.js 6.5.438",
+      "state": "INCONCLUSIVE",
+      "card": "control",
+      "pages": 1,
+      "controls": 2,
+      "signals": [],
+      "warnings": [
+        "CONTROL_REPEATED"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 2,
+      "channels": []
+    },
+    "decision": "INCONCLUSIVE",
+    "warnings": [
+      "CONTROL_REPEATED"
+    ]
+  },
+  {
+    "name": "adjacent-draws",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "d6fe5ce56a82c6df794a6a84dbd543df689bd6860b89ffd16ebdbdbe92bcfede",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "title-case",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "69fe8fc27a32e9351e83226a6a1e633b8c9778e49dc92df5b1f391233e0ca89e",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "variant"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "indent",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "0657ca652d901eb0b995fc08d4517a3c3f9ab75a725c798713203fd1be747d80",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "adjacent"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "prefix",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "fdd9210f20630cdaefd6e88e7060581bbc92a6771f85fade50a8ee3deb11526c",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "separate-lines",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "de1cdb1d749bf2b9c3a2a28236c6b0a3d3116ffa12180902922064a510391d5f",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "double-space",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "2370605b43ddbc9904bfc4176efad493069d9ce5bff560c8efbf256503631da5",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "variant"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "split-word",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "f1573534acfcd3e6408d0a1eb3a29f2bd32b299c1f98a8e51c1b4d99ce891497",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "fragments",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "adjacent"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "REVIEW",
+    "warnings": [
+      "READERS_DIFFER"
+    ]
+  },
+  {
+    "name": "positive-no-control",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "5de7b52e733e46c8fcfdbad623e87801d75e65c885359f6b7a5529e2101e9324",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 0,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": [
+        "CONTROL_ABSENT"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 0,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": [
+      "CONTROL_ABSENT"
+    ]
+  },
+  {
+    "name": "nearby-columns",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "0be8ec01bcb4e53f90a95ff1131d5c099a413678f20e0535b1f7cf6b783bd6f8",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "subject",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "f90177682de053d02b5933e07b20aab973be96ed6ad4cb75c1ad34930d80cdc4",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "author",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "1e437028e797f74c741cd4f0b506905397d7ca869c77b341d1547e17acd60339",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "keywords",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "bfccb8bc7c270dd46b88c575ab0b5f86a38a69a09ef4f3c68f6c91c2b7c353b0",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "creator",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "dd26313fb13a7655c0ed6377e571328e302f5e21b6fe6c1463a2b82ddf42398c",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "producer",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "24c35e9be587484759f87059f31d4e22df5e3d2bdb86fe08605547caaba605f1",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "title-suffix",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "a2d3e494a8e14bd55f8606c7d946ef0259287260bb6f23afed700c44904effe4",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "hidden-ink",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "ea6fc566fae71b756fe35646983453dff2d6a5c11de492abe7201aa319c497c3",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "comment",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "e8b76cd0224e7cbc0bda70a5e08310a4b68076e5e278df4db7b669ca5e4e54a6",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "comment",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "comment"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "comment-other",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "ccda9b8117dea38cf1955bff7ff0b0cdbc4a38cbd432cc6234e135ac18b0bfe3",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "comment-case",
+    "expected": "REVIEW",
+    "primary": {
+      "sha256": "366566759190c042ef1fb2ae324070ff6424cca429f52cbd512e35de39cd8e63",
+      "engine": "PDF.js 6.5.438",
+      "state": "REVIEW",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "comment",
+          "page": 1,
+          "kind": "variant"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "REVIEW",
+    "warnings": []
+  },
+  {
+    "name": "comma",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "ca35f6a6721ee33b2a66f18c338275c9bf8b6c96f94f704d3d9285f5f62b1809",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "underscore",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "9ebad63163dad7ebf8b53cdf7f543c210a6ed25b8612bcb630d406b174fbd412",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "dotted",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "e1360ff3b0d24a7bdc29c2c83a1cc0e767bb6a74fb8bc0fd05e65dbdba656e68",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  },
+  {
+    "name": "kerning",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "dc31c074bd6c8c8e388ed3deef3f39eef40eb7cd2127ad3d63b27c25dfd7f391",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 1,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "empty",
+    "expected": "INCONCLUSIVE",
+    "primary": {
+      "sha256": "24116b65380dc555f0fa96c5d506479422cd3b6ce16cc949f82620fcaa31c813",
+      "engine": "PDF.js 6.5.438",
+      "state": "INCONCLUSIVE",
+      "card": "control",
+      "pages": 1,
+      "controls": 0,
+      "signals": [],
+      "warnings": [
+        "CONTROL_ABSENT",
+        "EMPTY_PAGE"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 0,
+      "channels": []
+    },
+    "decision": "INCONCLUSIVE",
+    "warnings": [
+      "CONTROL_ABSENT",
+      "EMPTY_PAGE"
+    ]
+  },
+  {
+    "name": "second-page",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "3471a73fa0a40f2a706a59da06500eba29ca001f7f11c0871f1a8d187148d8ff",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 2,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 2,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 2,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "rotated",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "7acbbe221ed1269eb4efb7390c43fca4ac4d4510cae18129cf87635c578c0ff6",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "twins",
+      "pages": 2,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "page",
+          "page": 2,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 2,
+      "controls": 1,
+      "channels": [
+        "page"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "empty-second",
+    "expected": "INCONCLUSIVE",
+    "primary": {
+      "sha256": "06dfa4dc2c9fb7933921e5cfaa8901bdd4c8bf4c171c8d79717f66ae6e8f15a6",
+      "engine": "PDF.js 6.5.438",
+      "state": "INCONCLUSIVE",
+      "card": "limits",
+      "pages": 2,
+      "controls": 1,
+      "signals": [],
+      "warnings": [
+        "EMPTY_PAGE"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 2,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "INCONCLUSIVE",
+    "warnings": [
+      "EMPTY_PAGE"
+    ]
+  },
+  {
+    "name": "broken-file",
+    "expected": "INCONCLUSIVE",
+    "primary": {
+      "sha256": "335559ee5dad88bbed8a9ab4f2d80475234b00051d41f6b44f6d9c974ba2bc81",
+      "engine": "PDF.js 6.5.438",
+      "state": "INCONCLUSIVE",
+      "card": "control",
+      "pages": 0,
+      "controls": 0,
+      "signals": [],
+      "warnings": [
+        "CONTROL_ABSENT",
+        "READ_FAILED"
+      ]
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "error": "READ_FAILED"
+    },
+    "decision": "INCONCLUSIVE",
+    "warnings": [
+      "CONTROL_ABSENT",
+      "READ_FAILED",
+      "SECOND_READER_FAILED"
+    ]
+  },
+  {
+    "name": "chinese-title",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "ffc0b68700290388a82a66a59c148a6b2f48f42e5a2eba18160b6a77eb21256e",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "chinese-subject",
+    "expected": "FOUND",
+    "primary": {
+      "sha256": "e04a27bafcb2e526ecb1cdbcc5797998d5906ae2a36bfade34607e41b696713f",
+      "engine": "PDF.js 6.5.438",
+      "state": "FOUND",
+      "card": "catalog",
+      "pages": 1,
+      "controls": 1,
+      "signals": [
+        {
+          "channel": "info",
+          "page": null,
+          "kind": "literal"
+        }
+      ],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": [
+        "info"
+      ]
+    },
+    "decision": "FOUND",
+    "warnings": []
+  },
+  {
+    "name": "other-chinese-title",
+    "expected": "NOT_FOUND_IN_SCOPE",
+    "primary": {
+      "sha256": "ffc0b68700290388a82a66a59c148a6b2f48f42e5a2eba18160b6a77eb21256e",
+      "engine": "PDF.js 6.5.438",
+      "state": "NOT_FOUND_IN_SCOPE",
+      "card": "limits",
+      "pages": 1,
+      "controls": 1,
+      "signals": [],
+      "warnings": []
+    },
+    "independent": {
+      "engine": "pypdf",
+      "version": "6.21.4",
+      "pages": 1,
+      "controls": 1,
+      "channels": []
+    },
+    "decision": "NOT_FOUND_IN_SCOPE",
+    "warnings": []
+  }
+]
