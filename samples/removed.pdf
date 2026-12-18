@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 432 288] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 724 >>
+stream
+0.00 0.40 0.31 rg 32 249 10 10 re f
+0.00 0.40 0.31 rg BT /F1 10 Tf 50 250 Td (PDF   /   TEXT LAYER) Tj ET
+0.27 0.34 0.32 rg BT /F1 10 Tf 300 250 Td (SYNTHETIC SAMPLE) Tj ET
+0.80 0.85 0.83 rg 32 232 368 1 re f
+0.08 0.15 0.14 rg BT /F1 24 Tf 32 195 Td (Can you still find the ID?) Tj ET
+0.00 0.40 0.31 rg BT /F1 10 Tf 32 161 Td (TARGET ID) Tj ET
+0.00 0.40 0.31 rg BT /F1 10 Tf 236 161 Td (CONTROL ID) Tj ET
+0.08 0.15 0.14 rg BT /F1 22 Tf 236 122 Td (SAFE-117) Tj ET
+0.80 0.85 0.83 rg 32 92 368 1 re f
+0.08 0.15 0.14 rg BT /F1 13 Tf 32 65 Td (Search the text layer after reopening this file.) Tj ET
+0.27 0.34 0.32 rg BT /F1 11 Tf 32 44 Td (The control ID should appear exactly once in every copy.) Tj ET
+0 g 32 110 170 40 re f
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001015 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1112
+%%EOF
