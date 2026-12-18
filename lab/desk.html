@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src blob:; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF Occlusion Lab · Local inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#181714;font:16px/1.48 system-ui,sans-serif}main{width:min(1120px,92%);margin:auto}
+header,footer,.flex{display:flex;justify-content:space-between;gap:15px;align-items:center}header{padding:24px 0 18px;border-bottom:1px solid #bbb7ac}
+.brand{font-weight:720;letter-spacing:-.4px;display:flex;gap:12px;align-items:center}
+.mark{background:#181714;width:32px;height:33px;position:relative;display:inline-block;border-radius:4px}
+.mark:before,.mark:after{content:"";position:absolute;top:7px;left:6px;width:20px;height:4px;background:white;box-shadow:0 14px white}
+.mark:after{top:14px;left:0;background:#c43326;width:32px;box-shadow:none}
+small,.k{font-size:12px;letter-spacing:.07em;font-weight:650;color:#5a5851}.k{text-transform:uppercase}.offline{color:#00634e}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.07;margin:0}
+h1{font-size:clamp(38px,5.4vw,69px);max-width:850px}h2{font-size:clamp(29px,3.4vw,42px)}
+p{margin:9px 0;color:#504e48}.intro{padding:40px 0 20px}.intro p{font-size:17px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:start}
+.panel{border:1px solid #cfcac0;border-radius:12px;padding:24px;background:#fdfcfa;min-width:0}
+.paper{background:#e6e1d6;padding:26px 10%;border-radius:8px;margin:17px 0 12px}
+.crop{width:100%;overflow:hidden;box-shadow:0 5px 12px #43362220;aspect-ratio:1.5;background:white}
+.crop img{height:100%;width:auto;display:block;transform:translateX(-33.54%)}
+button,input{font:inherit;min-height:44px;border:1px solid #c4bfb4;background:#fff;border-radius:7px;color:inherit;min-width:0}
+button{cursor:pointer;padding:9px 14px;font-weight:600}button[aria-pressed=true],button.primary{color:#fff;background:#181714;border-color:#181714}
+button:hover{border-color:#a6382a}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c43326;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{font-size:14px;padding:8px 11px;flex-grow:1}
+#result{border-top:4px solid #746d60}#result[data-state=FOUND]{border-top-color:#c43326}
+#result[data-state=FOUND] .k:first-child{color:#b63023}#state{margin:16px 0 12px}
+code{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#trace{background:#f1eee6;padding:16px 18px;border-radius:7px;margin:20px 0 12px;overflow-wrap:anywhere;font-size:14px;white-space:pre-line}
+details{border-top:1px solid #d3cfc5;margin-top:14px;padding:5px 0}
+summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:640}
+#guide{white-space:pre-line;font-size:15px}.local{margin:18px 0 24px}
+.form{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end;padding:10px 0}
+input{padding:9px 10px;display:block;width:100%;margin-top:7px}label{font-size:14px;font-weight:600;min-width:0}
+input[type=file]{font-size:13px}input[type=file]::file-selector-button{font:inherit}
+input[type=text]{font-size:16px}footer{border-top:1px solid #cbc7bd;padding:16px 0 30px;color:#5c5a54;font-size:13px}
+#feedback{color:#a4251a}#feedback:empty{margin:0}.fine{font-size:14px}
+@media(max-width:800px){.grid,.form{grid-template-columns:1fr}.panel{padding:16px}.intro{padding:24px 0 14px}
+header{padding:14px 0}.offline{font-size:11px}.paper{padding:15px 7%}.brand{font-size:15px}.grid{gap:12px}.tabs button{font-size:12px;padding:6px 4px}footer{display:grid;gap:4px}.form{gap:10px}}
+</style></head><body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>PDF Occlusion Lab</div><small class="offline">● OFFLINE</small></header>
+<section class="intro"><h1>What survived the black box?</h1>
+<p>Five files, identical pixels. Look for <code>MATCH-8042</code> in each, or <a href="#local" style="color:inherit">check your own PDF</a>.</p></section>
+<div class="grid"><section class="panel">
+<div class="flex"><span class="k">Choose a sample</span><small id="number">01 / 05</small></div>
+<div class="paper"><div class="crop"><img id="preview" alt="Sample layout with an opaque rectangle over the target identifier"></div></div>
+<div id="tabs" class="tabs"><button>Overlay</button><button>Removed</button><button>Title</button><button>Split ID</button><button>Repeat</button></div>
+<p class="fine" id="caption">Reference layout from the masked pair. Exactly 27,200 black pixels cover the identifier.</p>
+</section>
+<section class="panel" id="result" aria-live="polite">
+<div class="flex"><span class="k" id="tag">Reading</span><small id="origin">PDF.js</small></div>
+<h2 id="state">Checking the file…</h2><p id="why"></p>
+<div id="trace">Opening local reader…</div><p id="extra" class="fine"></p>
+<details><summary id="rule">Knowledge card</summary><p id="guide"></p><code id="proof"></code>
+<p class="fine">Saved receipt reference. Run npm test to verify the retrieval and citation against the pinned image.</p></details>
+</section></div>
+<section class="panel local" id="local"><div class="flex"><strong>Check a local PDF</strong><small>12 MiB · 60 pages</small></div>
+<form id="form" class="form" autocomplete="off">
+<label>File<input id="pdf" type="file" accept=".pdf,application/pdf" required></label>
+<label>Target ID<input id="target" type="text" maxlength="96" placeholder="Exact identifier" required spellcheck="false"></label>
+<label>Control ID (optional)<input type="text" id="control" maxlength="96" placeholder="Appears once" spellcheck="false"></label>
+<button class="primary" id="check">Inspect PDF</button></form>
+<p id="feedback" role="alert"></p><p class="fine">The browser uses PDF.js locally. A control is a known label expected exactly once in page text. Use the command line for a second reader and verified citation. No OCR, editing or release certification.</p>
+</section>
+<footer><span>PDF Occlusion Lab · Apache-2.0</span><span>Six pinned guides · No upload or account</span></footer>
+</main><script type="module">
+/*DECISION*/
+const assets=/*ASSETS*/;
+const $=id=>document.getElementById(id);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const url=s=>URL.createObjectURL(new Blob([bytes(s)],{type:'text/javascript'}));
+const tabs=[...$('tabs').children];let seq=0,engine;
+$('preview').src='data:image/png;base64,'+assets.preview;
+const title={FOUND:'The ID is still readable.',REVIEW:'Check the fragments.',INCONCLUSIVE:'The check is incomplete.',NOT_FOUND_IN_SCOPE:'No exact hit in scope.'};
+const reasons={FOUND:'The reader found the full identifier. Hold this file for review.',REVIEW:'Nearby fragments or a normalized variant resemble the ID. Check the original layout.',INCONCLUSIVE:'The reader could not establish a reliable negative result.',NOT_FOUND_IN_SCOPE:'The inspected channels yielded no match. Images and earlier revisions can still contain data.'};
+async function show(i,file,target,control){
+  const ticket=++seq;
+  const sample=assets.samples[i];
+  $('check').disabled=true;$('feedback').textContent='';
+  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
+  $('number').textContent=sample?'0'+(i+1)+' / 05':'REFERENCE';
+  $('origin').textContent=sample?'SAMPLE 0'+(i+1):'LOCAL FILE';
+  $('caption').textContent=sample?'All five samples render with zero differing pixels. The text and document properties change.':'Sample illustration only. Your file stays private and is never displayed here.';
+  $('tag').textContent='Measuring';$('state').textContent='Reading PDF…';$('trace').textContent='';$('extra').textContent='';$('why').textContent='';
+  $('result').dataset.state='';$('result').querySelector('details').hidden=true;
+  try{
+    if(!engine){engine=await import(url(assets.library));engine.GlobalWorkerOptions.workerSrc=url(assets.worker);}
+    if(file&&file.size>MAX_BYTES)throw Error('Choose a PDF up to 12 MiB.');
+    const input=sample?bytes(sample.bytes):new Uint8Array(await file.arrayBuffer());
+    const obs=await inspect(input,target,control,engine);
+    if(seq!==ticket)return;
+    $('tag').textContent=obs.state.replaceAll('_',' ');$('result').dataset.state=obs.state;
+    $('state').textContent=title[obs.state];$('why').textContent=reasons[obs.state];
+    $('trace').textContent=['Pages: '+obs.pages+'   ·   Control hits: '+(obs.controls??'off'),
+      ...obs.signals.map(x=>x.channel.toUpperCase()+(x.page?' '+x.page:'')+' / '+x.kind),
+      ...obs.warnings.map(s=>s.replaceAll('_',' '))].join('\n');
+    $('extra').textContent=sample?'Recorded pypdf cross-check: '+(sample.secondary.channels.join(', ')||'no literal hit')+(i===3?'. The two readers disagree. Keep this case open.':'.'):'PDF.js only. No local document content is saved by this page.';
+    const card=assets.cards[obs.card];$('rule').textContent='Rule · '+card.query;
+    $('guide').textContent=assets.guides[obs.card].split('\n').slice(1).join('\n').trim();
+    $('proof').textContent=card.verify.receiptId+' / '+card.cite.bundleSha256;
+    $('result').querySelector('details').hidden=false;
+    if(!sample)$('result').scrollIntoView({block:'nearest'});
+  }catch(err){if(ticket===seq){$('state').textContent='Unable to inspect.';$('tag').textContent='Try again';$('feedback').textContent=file&&file.size>MAX_BYTES?'Choose a PDF up to 12 MiB.':'Check the identifiers and use a recent desktop browser.';}}
+  finally{if(ticket===seq)$('check').disabled=false;}
+}
+tabs.forEach((t,i)=>t.onclick=()=>show(i,null,'MATCH-8042','SAFE-117'));
+$('form').onsubmit=e=>{e.preventDefault();show(-1,$('pdf').files[0],$('target').value.trim(),$('control').value.trim());};
+show(0,null,'MATCH-8042','SAFE-117');
+</script></body></html>
